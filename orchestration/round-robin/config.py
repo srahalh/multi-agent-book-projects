@@ -1,16 +1,16 @@
-# config.py — Configuración del cliente LLM
+# config.py — LLM client configuration
 #
-# Este módulo centraliza la conexión al modelo de lenguaje.
-# Al tenerlo separado, si cambias de modelo o de proveedor (Ollama, OpenAI, etc.)
-# solo modificas este archivo y el resto del proyecto sigue funcionando.
+# Centralizes the connection to the language model.
+# If you switch models or providers (Ollama, OpenAI, etc.)
+# you only need to modify this file.
 
 from picoagents.llm import OpenAIChatCompletionClient
 
-# OpenAIChatCompletionClient funciona con cualquier API compatible con OpenAI.
-# LM Studio, Ollama y vLLM exponen este mismo formato de API,
-# así que solo necesitas cambiar base_url y model.
+# OpenAIChatCompletionClient works with any OpenAI-compatible API.
+# LM Studio, Ollama, and vLLM all expose this same API format,
+# so you only need to change base_url and model.
 llm_client = OpenAIChatCompletionClient(
     model="qwen3.5-2b",
     base_url="http://localhost:1234/v1",
-    api_key="lm-studio",  # LM Studio no requiere API key real
+    api_key="lm-studio",  # LM Studio doesn't require a real API key
 )

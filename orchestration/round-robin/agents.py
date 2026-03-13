@@ -1,15 +1,15 @@
-# agents.py — Definición de agentes
+# agents.py — Agent definitions
 #
-# Cada agente tiene un rol específico definido por:
-#   - name: identificador único del agente
-#   - description: qué hace (usado por el orquestador para decidir a quién asignar tareas)
-#   - instructions: el "system prompt" que guía el comportamiento del agente
-#   - model_client: la conexión al LLM (importada desde config.py)
+# Each agent has a specific role defined by:
+#   - name: unique identifier for the agent
+#   - description: what it does (used by the orchestrator to assign tasks)
+#   - instructions: the "system prompt" that guides the agent's behavior
+#   - model_client: the LLM connection (imported from config.py)
 
 from picoagents import Agent
 from config import llm_client
 
-# Agente poeta — genera haikus
+# Poet agent — generates haikus
 poet = Agent(
     name="poet",
     description="A haiku poet that responds to user input with haiku poems.",
@@ -17,8 +17,8 @@ poet = Agent(
     model_client=llm_client,
 )
 
-# Agente crítico — evalúa y da feedback sobre haikus
-# Cuando dice "APPROVED", el orquestador sabe que debe detenerse
+# Critic agent — evaluates and gives feedback on haikus
+# When it says "APPROVED", the orchestrator knows to stop
 critic = Agent(
     name="critic",
     description="Poetry critic who provides constructive feedback on haikus.",

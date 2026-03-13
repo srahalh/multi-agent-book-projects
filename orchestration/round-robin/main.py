@@ -1,11 +1,11 @@
-# main.py — Punto de entrada
+# main.py — Entry point
 #
-# Este archivo solo se encarga de ejecutar las pruebas.
-# Importa los agentes y el orquestador desde sus módulos respectivos.
+# This file runs individual agent tests.
+# It imports agents and the orchestrator from their respective modules.
 #
-# En Python, "if __name__ == '__main__'" asegura que el código
-# solo se ejecute cuando corres este archivo directamente (python3 main.py),
-# no cuando otro módulo lo importa.
+# In Python, "if __name__ == '__main__'" ensures the code only runs
+# when you execute this file directly (python3 main.py),
+# not when another module imports it.
 
 import asyncio
 from agents import poet, critic
@@ -13,13 +13,13 @@ from orchestrator import orchestrator
 
 
 async def test_poet():
-    """Prueba el agente poeta de forma individual."""
+    """Test the poet agent individually."""
     response = await poet.run("Write a haiku about cherry blossoms in spring")
     print(f"Poet says: {response}")
 
 
 async def test_critic():
-    """Prueba el agente crítico de forma individual."""
+    """Test the critic agent individually."""
     haiku = (
         "Cherry blossoms fall\n"
         "Petals dancing in spring breeze\n"

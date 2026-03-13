@@ -1,12 +1,12 @@
-# orchestrator.py — Orquestación multi-agente
+# orchestrator.py — Multi-agent orchestration
 #
-# El orquestador coordina la comunicación entre agentes.
-# RoundRobinOrchestrator alterna turnos: poeta → crítico → poeta → crítico...
+# The orchestrator coordinates communication between agents.
+# RoundRobinOrchestrator alternates turns: poet -> critic -> poet -> critic...
 #
-# La terminación define cuándo parar:
-#   - MaxMessageTermination: límite máximo de mensajes (evita loops infinitos)
-#   - TextMentionTermination: para cuando el crítico dice "APPROVED"
-#   - El operador "|" significa OR: se detiene cuando CUALQUIERA se cumple
+# Termination defines when to stop:
+#   - MaxMessageTermination: maximum message limit (prevents infinite loops)
+#   - TextMentionTermination: stops when the critic says "APPROVED"
+#   - The "|" operator means OR: stops when EITHER condition is met
 
 import argparse
 import asyncio
@@ -15,12 +15,12 @@ from picoagents.orchestration import RoundRobinOrchestrator
 from picoagents.termination import MaxMessageTermination, TextMentionTermination
 from agents import poet, critic
 
-# Condiciones de terminación combinadas con OR (|)
+# Termination conditions combined with OR (|)
 termination = MaxMessageTermination(max_messages=8) | TextMentionTermination(
     text="APPROVED"
 )
 
-# El orquestador recibe la lista de agentes en el orden en que participan
+# The orchestrator receives agents in the order they participate
 orchestrator = RoundRobinOrchestrator(
     agents=[poet, critic],
     termination=termination,
